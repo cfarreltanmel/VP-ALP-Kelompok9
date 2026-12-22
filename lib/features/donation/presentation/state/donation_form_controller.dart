@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
+import 'dart:io';
 
+import 'package:alp_mobile_app/core/config/app_config.dart';
 import 'package:alp_mobile_app/core/models/food_item.dart';
 import 'package:alp_mobile_app/core/services/api_exception.dart';
 import '../../data/donation_repository.dart';
@@ -20,6 +22,66 @@ class DonationFormController extends ChangeNotifier {
   double quantityOf(int itemId) => _quantities[itemId] ?? 0;
 
   int get selectedCount => _quantities.length;
+
+  File? photo;
+  String? photoDescription;
+
+  /// Validasi dan simpan foto. Mengembalikan pesan error, atau null jika berhasil.
+  String? setPhoto(File file) {
+    final ext = file.path.split('.').last.toLowerCase();
+    if (!AppConfig.allowedPhotoExtensions.contains(ext)) {
+      return 'Format foto harus JPG, JPEG, PNG, atau WEBP.';
+    }
+    if (file.lengthSync() > AppConfig.maxPhotoBytes) {
+      return 'Ukuran foto melebihi 5 MB. Ambil ulang atau pilih foto lain.';
+    }
+    photo = file;
+    notifyListeners();
+    return null;
+  }
+
+  void clearPhoto() {
+    photo = null;
+    notifyListeners();
+  }
+
+  void setPhotoDescription(String value) {
+    final trimmed = value.trim();
+    photoDescription = trimmed.isEmpty ? null : trimmed;
+  }
+
+  /// Dipanggil saat tombol "Unggah & Lanjut" ditekan. Foto opsional:
+  /// jika tidak ada foto, langsung mengembalikan true.
+  Future<bool> uploadPhoto() async {
+    if (photo == null) return true;
+    if (donationId == null) {
+      errorMessage = 'Draft donasi belum dibuat.';
+      notifyListeners();
+      return false;
+    }
+
+    submitting = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _repository.uploadPhoto(
+        donationId!,
+        photo!,
+        description: photoDescription,
+      );
+      return true;
+    } on ApiException catch (e) {
+      errorMessage = e.message;
+      return false;
+    } catch (_) {
+      errorMessage = 'Gagal mengunggah foto.';
+      return false;
+    } finally {
+      submitting = false;
+      notifyListeners();
+    }
+  }
 
   void setQuantity(int itemId, double qty) {
     if (qty <= 0) {

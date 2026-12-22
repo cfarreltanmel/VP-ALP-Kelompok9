@@ -7,6 +7,7 @@ import 'package:alp_mobile_app/core/services/catalog_service.dart';
 import 'package:alp_mobile_app/core/di/service_locator.dart';
 import '../../data/donation_repository.dart';
 import '../state/donation_form_controller.dart';
+import 'package:alp_mobile_app/features/donation/presentation/screens/donation_step2_screen.dart';
 
 class DonationStep1Screen extends StatefulWidget {
   const DonationStep1Screen({super.key});
@@ -116,9 +117,13 @@ class _Step1Body extends StatelessWidget {
     final ok = await form.saveDraft();
     if (!ok || !context.mounted) return;
 
-    // TODO: ganti dengan route ke tahap 2 (foto) setelah routing siap.
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Draft dibuat (ID ${form.donationId}).')),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider.value(
+          value: form,
+          child: const DonationStep2Screen(),
+        ),
+      ),
     );
   }
 }
