@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "code": "SEMBAKO", "name": "Sembako" },
+    { "code": "MAKANAN_BAHAN_KEMASAN", "name": "Makanan/Bahan Kemasan" }
+  ],
+  "items": [
+    { "item_id": 1, "name": "Beras", "category": "SEMBAKO", "unit": "kg" },
+    { "item_id": 2, "name": "Minyak Goreng", "category": "SEMBAKO", "unit": "liter" },
+    { "item_id": 3, "name": "Gula Pasir", "category": "SEMBAKO", "unit": "kg" },
+    { "item_id": 4, "name": "Garam", "category": "SEMBAKO", "unit": "kg" },
+    { "item_id": 5, "name": "Mi Goreng", "category": "MAKANAN_BAHAN_KEMASAN", "unit": "pcs" },
+    { "item_id": 6, "name": "Makanan Kaleng", "category": "MAKANAN_BAHAN_KEMASAN", "unit": "pcs" }
+  ],
+  "delivery_methods": [
+    { "code": "SELF_DELIVERY", "name": "Antar Sendiri" },
+    { "code": "ONLINE_COURIER", "name": "Melalui Ojek Online" }
+  ],
+  "donation_center_address": "Alamat penerimaan KasihPangan (diatur oleh admin)"
+}
