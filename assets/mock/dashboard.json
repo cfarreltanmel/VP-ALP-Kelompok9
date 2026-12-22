@@ -1,0 +1,18 @@
+{
+  "statistics": { "donations_distributed": 0, "people_helped": 0 },
+  "donation_items": [
+    { "item_id": 1, "name": "Beras", "category": "SEMBAKO", "unit": "kg" },
+    { "item_id": 2, "name": "Minyak Goreng", "category": "SEMBAKO", "unit": "liter" },
+    { "item_id": 3, "name": "Gula Pasir", "category": "SEMBAKO", "unit": "kg" },
+    { "item_id": 4, "name": "Garam", "category": "SEMBAKO", "unit": "kg" },
+    { "item_id": 5, "name": "Mi Goreng", "category": "MAKANAN_BAHAN_KEMASAN", "unit": "pcs" },
+    { "item_id": 6, "name": "Makanan Kaleng", "category": "MAKANAN_BAHAN_KEMASAN", "unit": "pcs" }
+  ],
+  "panti_news": [
+    { "news_id": 1, "title": "Kegiatan Panti", "summary": "Informasi kegiatan panti." }
+  ],
+  "panti_messages": [
+    { "message_id": 1, "title": "Pesan dari Panti", "message": "Terima kasih atas dukungan donatur." }
+  ],
+  "recent_donations": []
+}

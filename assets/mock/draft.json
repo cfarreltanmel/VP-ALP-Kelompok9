@@ -1,0 +1,9 @@
+{
+  "donation_id": 152,
+  "draft_status": "DRAFT",
+  "items": [
+    { "item_id": 1, "name": "Beras", "quantity": 10, "unit": "kg" }
+  ],
+  "total_item_types": 1,
+  "next_step": "UPLOAD_PHOTO"
+}

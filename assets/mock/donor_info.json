@@ -1,0 +1,10 @@
+{
+  "donation_id": 152,
+  "donor": { "display_name": "Budianti", "is_anonymous": false, "address": "Jl. Yahoo No. 777" },
+  "delivery": {
+    "method": "ONLINE_COURIER",
+    "courier_tracking_url": "https://contoh-kurir.id/track/ABC123",
+    "donation_center_address": "Alamat penerimaan KasihPangan (diatur oleh admin)"
+  },
+  "draft_status": "READY_TO_SUBMIT"
+}
