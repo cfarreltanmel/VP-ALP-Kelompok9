@@ -2,6 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'dart:io';
 
 import '../../models/donor_info.dart';
+import 'package:alp_mobile_app/core/di/service_locator.dart';
+import 'package:alp_mobile_app/core/services/token_storage.dart';
+import '../../models/submit_result.dart';
 import 'package:alp_mobile_app/core/config/app_config.dart';
 import 'package:alp_mobile_app/core/models/food_item.dart';
 import 'package:alp_mobile_app/core/services/api_exception.dart';
@@ -28,7 +31,7 @@ class DonationFormController extends ChangeNotifier {
   String? photoDescription;
 
   DonorInfo? donorInfo;
-
+  SubmitResult? submitResult;
 
   /// Validasi dan simpan foto. Mengembalikan pesan error, atau null jika berhasil.
   String? setPhoto(File file) {
@@ -141,6 +144,42 @@ class DonationFormController extends ChangeNotifier {
       return false;
     } catch (_) {
       errorMessage = 'Gagal menyimpan info donatur.';
+      return false;
+    } finally {
+      submitting = false;
+      notifyListeners();
+    }
+  }
+
+  /// Item yang jumlahnya lebih dari 0, untuk ringkasan di tahap 4.
+  List<MapEntry<FoodItem, double>> get selectedItems => [
+    for (final item in catalog)
+      if (quantityOf(item.itemId) > 0)
+        MapEntry(item, quantityOf(item.itemId)),
+  ];
+
+  /// Dipanggil saat donatur menekan "Kirim Donasi" di tahap 4.
+  Future<bool> submit() async {
+    if (donationId == null) {
+      errorMessage = 'Draft donasi belum dibuat.';
+      notifyListeners();
+      return false;
+    }
+
+    submitting = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      submitResult = await _repository.submit(donationId!);
+      // Simpan token untuk riwayat donasi (X-Donor-Token).
+      await sl<TokenStorage>().saveDonorToken(submitResult!.donorToken);
+      return true;
+    } on ApiException catch (e) {
+      errorMessage = e.message;
+      return false;
+    } catch (_) {
+      errorMessage = 'Gagal mengirim donasi.';
       return false;
     } finally {
       submitting = false;
