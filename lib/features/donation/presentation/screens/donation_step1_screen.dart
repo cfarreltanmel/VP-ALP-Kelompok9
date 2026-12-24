@@ -128,7 +128,7 @@ class _Step1Body extends StatelessWidget {
   }
 }
 
-class _QuantityRow extends StatelessWidget {
+class _QuantityRow extends StatefulWidget {
   const _QuantityRow({
     super.key,
     required this.item,
@@ -141,25 +141,95 @@ class _QuantityRow extends StatelessWidget {
   final ValueChanged<double> onChanged;
 
   @override
+  State<_QuantityRow> createState() => _QuantityRowState();
+}
+
+class _QuantityRowState extends State<_QuantityRow> {
+  late final TextEditingController _ctrl =
+  TextEditingController(text: _fmt(widget.quantity));
+
+  static String _fmt(double q) => q % 1 == 0 ? q.toInt().toString() : q.toString();
+
+  @override
+  void didUpdateWidget(covariant _QuantityRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final parsed = double.tryParse(_ctrl.text.replaceAll(',', '.')) ?? 0;
+    if (parsed != widget.quantity) {
+      _ctrl.text = _fmt(widget.quantity);
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _set(double value) {
+    widget.onChanged(value < 0 ? 0 : value);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(item.name),
-      subtitle: Text('Satuan: ${item.unit}'),
-      trailing: SizedBox(
-        width: 96,
-        child: TextFormField(
-          initialValue: quantity > 0 ? quantity.toString() : '',
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            hintText: '0',
-            suffixText: item.unit,
-            isDense: true,
-          ),
-          onChanged: (value) {
-            final parsed = double.tryParse(value.replaceAll(',', '.')) ?? 0;
-            onChanged(parsed);
-          },
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Card(
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.item.name,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    'Satuan: ${widget.item.unit}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            IconButton.filledTonal(
+              onPressed: widget.quantity > 0
+                  ? () => _set(widget.quantity - 1)
+                  : null,
+              icon: const Icon(Icons.remove),
+            ),
+            SizedBox(
+              width: 64,
+              child: TextField(
+                controller: _ctrl,
+                textAlign: TextAlign.center,
+                keyboardType:
+                const TextInputType.numberWithOptions(decimal: true),
+                decoration: const InputDecoration(
+                  isDense: true,
+                  hintText: '0',
+                  border: InputBorder.none,
+                  filled: false,
+                ),
+                onChanged: (v) =>
+                    _set(double.tryParse(v.replaceAll(',', '.')) ?? 0),
+              ),
+            ),
+            IconButton.filledTonal(
+              onPressed: () => _set(widget.quantity + 1),
+              icon: const Icon(Icons.add),
+            ),
+          ],
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../widgets/hero_banner.dart';
 import '../state/dashboard_controller.dart';
 import '../widgets/food_catalog_section.dart';
 import '../widgets/panti_info_tabs.dart';
@@ -22,14 +23,7 @@ class DashboardScreen extends StatelessWidget {
         child: _buildBody(context, controller),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          final controller = context.read<DashboardController>();
-          Navigator.of(context)
-              .push(
-            MaterialPageRoute(builder: (_) => const DonationStep1Screen()),
-          )
-              .then((_) => controller.load());
-        },
+        onPressed: () => _openDonation(context),
         icon: const Icon(Icons.volunteer_activism),
         label: const Text('Donasi Sekarang'),
       ),
@@ -66,6 +60,8 @@ class DashboardScreen extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            HeroBanner(onDonate: () => _openDonation(context)),
+            const SizedBox(height: 20),
             StatisticsRow(statistics: data.statistics),
             const SizedBox(height: 24),
             Text('Pangan yang dapat didonasikan',
@@ -84,5 +80,12 @@ class DashboardScreen extends StatelessWidget {
           ],
         );
     }
+  }
+
+  void _openDonation(BuildContext context) {
+    final controller = context.read<DashboardController>();
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const DonationStep1Screen()))
+        .then((_) => controller.load());
   }
 }
