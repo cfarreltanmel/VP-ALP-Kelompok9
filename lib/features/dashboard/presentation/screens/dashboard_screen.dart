@@ -6,6 +6,7 @@ import '../widgets/food_catalog_section.dart';
 import '../widgets/panti_info_tabs.dart';
 import '../widgets/recent_donations_section.dart';
 import '../widgets/statistics_row.dart';
+import '../../../donation/presentation/screens/donation_step1_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -22,10 +23,12 @@ class DashboardScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          // Sementara: ganti dengan route ke Form Donasi setelah routing siap.
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Form donasi belum tersambung.')),
-          );
+          final controller = context.read<DashboardController>();
+          Navigator.of(context)
+              .push(
+            MaterialPageRoute(builder: (_) => const DonationStep1Screen()),
+          )
+              .then((_) => controller.load());
         },
         icon: const Icon(Icons.volunteer_activism),
         label: const Text('Donasi Sekarang'),
