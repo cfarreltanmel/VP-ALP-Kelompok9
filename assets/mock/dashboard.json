@@ -1,5 +1,5 @@
 {
-  "statistics": { "donations_distributed": 0, "people_helped": 0 },
+  "statistics": { "donations_distributed": 128, "people_helped": 540 },
   "donation_items": [
     { "item_id": 1, "name": "Beras", "category": "SEMBAKO", "unit": "kg" },
     { "item_id": 2, "name": "Minyak Goreng", "category": "SEMBAKO", "unit": "liter" },

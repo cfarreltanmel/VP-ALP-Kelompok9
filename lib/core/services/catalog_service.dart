@@ -26,4 +26,12 @@ class CatalogService {
     final raw = await rootBundle.loadString(path);
     return jsonDecode(raw) as Map<String, dynamic>;
   }
+
+  /// Alamat penerimaan dari GET /donation-options. Hanya ditampilkan, tidak bisa diubah donatur.
+  Future<String> getDonationCenterAddress() async {
+    final json = AppConfig.useMockApi
+        ? await _loadMock('assets/mock/donation_options.json')
+        : await _api.get('/donation-options');
+    return json['donation_center_address'] as String? ?? '';
+  }
 }

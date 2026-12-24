@@ -17,7 +17,22 @@ class DonationSuccessScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.check_circle, size: 72, color: Colors.green),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 600),
+              curve: Curves.elasticOut,
+              builder: (context, value, child) =>
+                  Transform.scale(scale: value, child: child),
+              child: CircleAvatar(
+                radius: 44,
+                backgroundColor: Colors.green.shade100,
+                child: Icon(
+                  Icons.check_rounded,
+                  size: 56,
+                  color: Colors.green.shade700,
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
             Text(
               result.message,

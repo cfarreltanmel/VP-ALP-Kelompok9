@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'core/theme/app_theme.dart';
+
 import 'core/di/service_locator.dart';
 import 'core/services/api_client.dart';
 import 'features/dashboard/data/dashboard_repository.dart';
@@ -20,6 +22,7 @@ class KasihPanganApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'KasihPangan',
+      theme: AppTheme.light(),
       debugShowCheckedModeBanner: false,
       home: ChangeNotifierProvider(
         create: (_) => DashboardController(
