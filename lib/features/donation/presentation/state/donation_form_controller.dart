@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'dart:io';
 
+import '../../models/donor_info.dart';
 import 'package:alp_mobile_app/core/config/app_config.dart';
 import 'package:alp_mobile_app/core/models/food_item.dart';
 import 'package:alp_mobile_app/core/services/api_exception.dart';
@@ -25,6 +26,9 @@ class DonationFormController extends ChangeNotifier {
 
   File? photo;
   String? photoDescription;
+
+  DonorInfo? donorInfo;
+
 
   /// Validasi dan simpan foto. Mengembalikan pesan error, atau null jika berhasil.
   String? setPhoto(File file) {
@@ -110,6 +114,33 @@ class DonationFormController extends ChangeNotifier {
       return false;
     } catch (_) {
       errorMessage = 'Gagal menyimpan draft.';
+      return false;
+    } finally {
+      submitting = false;
+      notifyListeners();
+    }
+  }
+
+  /// Dipanggil saat tombol "Lanjut" di tahap 3 ditekan.
+  Future<bool> saveDonorInfo(DonorInfoRequest request) async {
+    if (donationId == null) {
+      errorMessage = 'Draft donasi belum dibuat.';
+      notifyListeners();
+      return false;
+    }
+
+    submitting = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      donorInfo = await _repository.updateDonorInfo(donationId!, request);
+      return true;
+    } on ApiException catch (e) {
+      errorMessage = e.message;
+      return false;
+    } catch (_) {
+      errorMessage = 'Gagal menyimpan info donatur.';
       return false;
     } finally {
       submitting = false;
